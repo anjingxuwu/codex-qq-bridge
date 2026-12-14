@@ -59,7 +59,11 @@ test('不会转入其他工作目录、子线程或活动轮次，额外权限�
  checkThread(t,r);
  for(const v of [{parentThreadId:'abc'},{status:{type:'active'}},{cwd:'C:\\other'},{id:'not-this-thread'},{ephemeral:true}])
     assert.throws(()=>checkThread({...t,...v},r));
- assert.throws(()=>checkTurn({status:'inProgress'}));
+ assert.throws(()=>checkTurn({status:'inProgress'},r),/THREAD_BUSY/);
+ for(const status of ['completed','failed','interrupted']){
+    checkTurn({id:r.turnId,status},r);
+    assert.throws(()=>checkTurn({id:input.session_id,status},r),/STALE/);
+ }
  assert.equal(approvalReply('item/commandExecution/requestApproval').decision,'decline');
  assert.equal(approvalReply('item/fileChange/requestApproval').decision,'decline');
  assert.deepEqual(approvalReply('item/permissions/requestApproval').permissions,{});

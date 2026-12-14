@@ -21,8 +21,9 @@ export function checkThread(t,r){
  if(!validRoute(r)||!t||t.id!==r.threadId||t.ephemeral||t.parentThreadId||t.agentRole||normal(t.cwd)!==normal(r.cwd))throw Error('WRONG_THREAD');
  if(t.status?.type==='active')throw Error('THREAD_BUSY');
 }
-export function checkTurn(t){
+export function checkTurn(t,route){
  if(!t||t.status==='inProgress')throw Error('THREAD_BUSY');
+ if(t.id!==route.turnId)throw Error('STALE');
 }
 export function approvalReply(method){
  if(['item/commandExecution/requestApproval','item/fileChange/requestApproval'].includes(method))return {decision:'decline'};
@@ -116,8 +117,7 @@ export async function runTask(route,text,control,{probe=false}={}){
   checkThread(read.thread,route);
   const page=await rpc('thread/turns/list',{threadId,limit:1,sortDirection:'desc',itemsView:'summary'});
   const last=page.data?.[0];
-  checkTurn(last);
-  if(last.id!==route.turnId&&last.status==='completed')throw Error('STALE');
+  checkTurn(last,route);
   if(probe)return {ok:true,code:'THREAD_FOUND'};
   let res;
   try{

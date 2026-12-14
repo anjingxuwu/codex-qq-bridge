@@ -25,8 +25,8 @@ function claim(id){
 }
 const reasons={
  THREAD_BUSY:'原会话正在运行，请等它完成后重发。',
- WRONG_THREAD:'原会话或目录无法安全匹配，请先在桌面完成一轮任务。',
- STALE:'原会话已有更新，请等待新的完成通知再发任务。',
+ WRONG_THREAD:'无法核对原会话或目录，未提交任务。请在桌面检查原会话。',
+ STALE:'接续目标已变化，未提交任务。请用 /状态 核对最新通知对应的项目。',
  WORKSPACE:'此目录不适合远程运行，请在普通项目完成一轮任务。',
  SANDBOX:'无法确认本次任务的沙箱限制，请在桌面处理。',
  CANCELLED:'本次任务已取消。', CODEX_PATH:'无法定位 Codex，请检查桌面安装。'
@@ -45,7 +45,7 @@ async function drain(){
  job={};
  try{
   const current=route();
-  if(!current||current.threadId!==target.threadId)throw Error('STALE');
+  if(!current||current.threadId!==target.threadId||current.cwd!==target.cwd)throw Error('STALE');
   const result=await runTask(current,text,job);
   if(closing||existsSync(disabled))return;
   if(result.desktopQueue){
@@ -74,7 +74,7 @@ export async function receive(m,peer){
    await job.cancel?.();
    return notice('已请求中断当前 QQ 任务并清空等待队列。');
  }
- if(!current)return notice('请先在桌面 Codex 完成一轮项目任务，收到完成通知后再发消息。');
+ if(!current)return notice('当前没有可安全接续的会话，未提交任务。请等任务通知发送完整后用 /状态 核对项目。');
  if(!text||m.attachments?.length)return notice('当前只接收纯文字任务，请用文字重新发送。');
  if(text.length>32000)return notice('消息过长，请分成较短的任务。');
  if(pending.length>=5)return notice('等待任务已满，请稍后重发。');
