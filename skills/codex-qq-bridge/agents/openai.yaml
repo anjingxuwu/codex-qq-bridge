@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex QQ Bridge"
+  short_description: "让 QQ 私聊接续 Windows 上的 Codex 会话，安装、迁移并检查双向通知"
+  default_prompt: "使用 $codex-qq-bridge 检查这台 Windows 电脑的通知服务和 QQ 收件状态。"

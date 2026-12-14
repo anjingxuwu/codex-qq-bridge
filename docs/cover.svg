@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="520" viewBox="0 0 1280 520" role="img" aria-labelledby="title description" lang="zh-CN">
+  <title id="title">Codex QQ Bridge · 在 QQ 私聊里继续原会话</title>
+  <desc id="description">一段跨设备对话示例。Codex 先算出三加四等于七。用户在 QQ 私聊中说“接着上次的结果乘 2”，Codex 延续原会话，回答“7 × 2 = 14”。</desc>
+  <defs>
+    <linearGradient id="back" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#091427"/>
+      <stop offset=".57" stop-color="#0b1a30"/>
+      <stop offset="1" stop-color="#0b2735"/>
+    </linearGradient>
+    <radialGradient id="aurora">
+      <stop stop-color="#48d1ae" stop-opacity=".21"/>
+      <stop offset="1" stop-color="#48d1ae" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="window" x1="0" y1="0" x2=".9" y2="1">
+      <stop stop-color="#152b43"/>
+      <stop offset="1" stop-color="#102137"/>
+    </linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1" fill="#bdd7d8" opacity=".15"/>
+    </pattern>
+  </defs>
+  <g aria-hidden="true">
+    <rect width="1280" height="520" fill="url(#back)"/>
+    <ellipse cx="949" cy="245" rx="505" ry="432" fill="url(#aurora)"/>
+    <path d="M545 0H1280V520H545Z" fill="url(#dots)"/>
+    <g fill="none" stroke="#7cedc7" stroke-width="1.5" opacity=".23">
+      <path d="M442 520C612 491 518 151 720 65S1213 79 1293 205"/>
+      <path d="M465 525C612 482 538 188 727 91S1192 108 1283 229"/>
+      <path d="M942 523C1061 456 1124 482 1281 355"/>
+      <path d="M960 541C1094 477 1161 497 1288 382"/>
+    </g>
+    <g fill="#9df8d6">
+      <circle cx="558" cy="356" r="4"/>
+      <circle cx="558" cy="356" r="10" fill="none" stroke="#9df8d6" opacity=".3"/>
+      <path d="M550 96Q550 110 564 110Q550 110 550 124Q550 110 536 110Q550 110 550 96Z"/>
+    </g>
+  </g>
+  <g font-family="'Segoe UI',Arial,sans-serif">
+    <g transform="translate(74 62)" fill="none" stroke="#90f6cd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M0 21H44M5 21V4M39 21V4M5 5Q22 24 39 5M13 12V21M31 12V21"/>
+    </g>
+    <text x="136" y="83" font-size="19" font-weight="600" letter-spacing="3" fill="#b9d2db">WINDOWS</text>
+    <text x="70" y="193" font-size="90" font-weight="700" letter-spacing="-3" fill="#fff9eb">Codex</text>
+    <text x="70" y="284" font-size="90" font-weight="700" letter-spacing="-3" fill="#90f6cd">QQ Bridge</text>
+    <g font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+      <text x="76" y="359" font-size="30" font-weight="600" fill="#fff9eb">手机发一句，电脑接着做。</text>
+      <g fill="#bed3df" font-size="21">
+        <text x="76" y="437">免前缀</text>
+        <text x="184" y="437">延续原会话</text>
+        <text x="334" y="437">完整结果回传</text>
+      </g>
+      <g fill="#68deb7">
+        <circle cx="161" cy="429" r="3"/>
+        <circle cx="311" cy="429" r="3"/>
+      </g>
+    </g>
+  </g>
+  <g font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+    <rect x="639" y="65" width="570" height="414" rx="30" fill="#04111e" opacity=".38"/>
+    <rect x="633" y="53" width="570" height="414" rx="30" fill="url(#window)" stroke="#3e6472" stroke-width="1.5"/>
+    <path d="M634 133H1202" stroke="#324b60"/>
+    <g transform="translate(669 77)" stroke="#91f3ce" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M7 2H28Q34 2 34 8V20Q34 26 28 26H15L6 33V26Q1 26 1 20V8Q1 2 7 2Z"/>
+      <path d="M10 11H25M10 17H19"/>
+    </g>
+    <text x="722" y="102" font-size="24" font-weight="600" fill="#fff9eb">QQ 私聊</text>
+    <circle cx="1055" cy="94" r="5" fill="#90f6cd"/>
+    <text x="1072" y="101" font-size="19" fill="#a9ebd7">同一会话</text>
+    <g font-family="Consolas,'Courier New',monospace">
+      <g opacity=".86">
+        <rect x="669" y="165" width="40" height="40" rx="12" fill="#2c4c5f"/>
+        <path d="M680 179L686 185L680 191M690 191H698" fill="none" stroke="#b0ddd8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M743 154H917Q935 154 935 172V198Q935 216 917 216H725V172Q725 154 743 154Z" fill="#233e56"/>
+        <text x="748" y="194" font-size="28" fill="#dcf0f3">3 + 4 = 7</text>
+      </g>
+      <rect x="669" y="353" width="40" height="40" rx="12" fill="#265562"/>
+      <path d="M680 367L686 373L680 379M690 379H698" fill="none" stroke="#96f6d0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M745 334H972Q992 334 992 354V392Q992 412 972 412H725V354Q725 334 745 334Z" fill="#243e55" stroke="#487483"/>
+      <text x="748" y="385" font-size="34" font-weight="700" fill="#fff9eb">7 × 2 = <tspan fill="#90f6cd">14</tspan></text>
+    </g>
+    <path d="M898 243H1147Q1167 243 1167 263V309H898Q878 309 878 289V263Q878 243 898 243Z" fill="#90f6cd"/>
+    <text x="1022" y="285" text-anchor="middle" font-size="24" font-weight="600" fill="#0d2940">接着上次的结果乘 2</text>
+    <path d="M879 435H957" stroke="#668592" stroke-width="5" stroke-linecap="round" opacity=".65" aria-hidden="true"/>
+  </g>
+</svg>
