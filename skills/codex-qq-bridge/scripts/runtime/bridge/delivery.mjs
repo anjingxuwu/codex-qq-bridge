@@ -54,7 +54,7 @@ export function validate(m){
    ['completed','failed','interrupted'].includes(m.status) &&
    ['text','markdown'].includes(m.format) && ['hook','manual','test'].includes(m.source) &&
    (m.dryRun===undefined||typeof m.dryRun==='boolean') &&
-   (m.route===undefined||m.source==='hook'&&m.status==='completed'&&validRoute(m.route)&&turnKey(m.route.threadId,m.route.turnId)===m.id)&&
+   (m.route===undefined||m.source==='hook'&&validRoute(m.route)&&turnKey(m.route.threadId,m.route.turnId)===m.id)&&
    typeof m.content==='string' && !!m.content.trim() && m.content.length<=8388608 &&
    (m.source==='hook'||!/[\x00-\x08\x0b\x0c\x0e-\x1f]|(?:api[_-]?key|app[_-]?secret|access[_-]?token|password|authorization|密码|密钥)\s*[:=：]|Bearer\s+\S+|-----BEGIN [A-Z ]*PRIVATE KEY|(?:sk-|gh[pousr]_)[a-z0-9_-]{10,}/i.test(m.content));
 }
@@ -103,7 +103,9 @@ export function deliver(m){
  const result=enqueue(async()=>{
    let r;
    try{
-     r=m.source==='hook'&&m.status==='completed'
+     // Every terminal hook replaces the reply target, including failures and
+     // interrupts. A notification without a valid route must retire the old one.
+     r=m.source==='hook'
        ?await transmitCompletion(m,transmit,saveRoute):await transmit(m);
    }catch{r={ok:false,code:'BRIDGE_ERROR'};}
    if(r.routeError||r.code==='SAVE_FAILED'){

@@ -18,5 +18,5 @@ export function notification(input,format='text'){
  const answer=typeof input.last_assistant_message==='string'?input.last_assistant_message:'';
  const content=event.content+(answer.trim()&&input.hook_event_name==='Stop'&&!input.error?'\n\n【完整结果】\n'+sanitize(answer):'');
  return {status:event.status,content,id:turnKey(threadId,turnId),format,source:'hook',
-   ...(event.status==='completed'&&validRoute(route)?{route}:{})};
+   ...(validRoute(route)?{route}:{})};
 }
